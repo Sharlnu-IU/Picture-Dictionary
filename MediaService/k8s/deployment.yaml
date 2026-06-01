@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mediaservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mediaservice
+  template:
+    metadata:
+      labels:
+        app: mediaservice
+    spec:
+      containers:
+      - name: mediaservice
+        image: mediaservice:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8082
+        env:
+        - name: SPRING_CLOUD_CONFIG_URI
+          value: http://configservice:8888
+        - name: SPRING_PROFILES_ACTIVE
+          value: default
+        volumeMounts:
+        - name: media-storage
+          mountPath: /app/media
+      volumes:
+      - name: media-storage
+        persistentVolumeClaim:
+          claimName: media-storage-pvc

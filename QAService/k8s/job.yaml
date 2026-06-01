@@ -1,0 +1,43 @@
+# Kubernetes Job for running k6 load tests
+# Build the qaservice image first: 
+#   minikube image build -t qaservice:latest QAService
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k6-load-test
+  namespace: default
+spec:
+  completions: 1
+  parallelism: 1
+  ttlSecondsAfterFinished: 86400
+  
+  template:
+    metadata:
+      labels:
+        app: k6-load-test
+        test-type: load
+    spec:
+      containers:
+      - name: k6
+        image: qaservice:latest
+        imagePullPolicy: Never
+        
+        # Environment variables for test configuration
+        env:
+        - name: EDGE_BASE_URL
+          value: "http://edgeservice:8080"
+        - name: ADMIN_BASE_URL
+          value: "http://edgeservice:8080"
+        - name: K6_OUT
+          value: "json=/tmp/results.json"
+        
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+      
+      restartPolicy: Never

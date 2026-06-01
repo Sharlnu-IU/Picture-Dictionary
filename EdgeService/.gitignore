@@ -1,0 +1,27 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Build outputs
+build/
+out/
+bin/
+
+# Gradle
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+!gradlew
+!gradlew.bat
+
+# OS files
+.DS_Store
+
+# Logs
+*.log
+
+# Spring Boot
+target/
+
+# Temporary
+*.tmp
+*.lock

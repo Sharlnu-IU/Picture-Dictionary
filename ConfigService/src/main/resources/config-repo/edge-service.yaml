@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: edge-service
+  cloud:
+    gateway:
+      routes:
+        - id: vocab-service
+          uri: http://vocabservice:8081
+          predicates:
+            - Path=/vocab/**
+          filters:
+            - StripPrefix=1
+        - id: media-service
+          uri: http://mediaservice:8082
+          predicates:
+            - Path=/media/**
+          filters:
+            - StripPrefix=1
+        - id: admin-service
+          uri: http://adminservice:8083
+          predicates:
+            - Path=/admin/**
+          filters:
+            - StripPrefix=1
+        - id: analytics-service
+          uri: http://analyticsservice:8084
+          predicates:
+            - Path=/analytics/**
+          filters:
+            - StripPrefix=1
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.web: INFO

@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: edgeservice-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: edgeservice
+  template:
+    metadata:
+      labels:
+        app: edgeservice
+    spec:
+      containers:
+      - name: edgeservice
+        image: edgeservice:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 8080
+        env:
+        - name: SPRING_CLOUD_CONFIG_URI
+          value: http://configservice:8888
+        - name: SPRING_PROFILES_ACTIVE
+          value: default

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: adminservice-postgresql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: adminservice-postgresql
+  template:
+    metadata:
+      labels:
+        app: adminservice-postgresql
+    spec:
+      containers:
+      - name: postgresql
+        image: postgres:latest
+        env:
+        - name: POSTGRES_DB
+          value: admin db
+        - name: POSTGRES_USER
+          value: adminuser
+        - name: POSTGRES_PASSWORD
+          value: adminpassword
+        ports:
+        - containerPort: 5432

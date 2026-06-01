@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vocabservice-postgresql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: vocabservice-postgresql
+  template:
+    metadata:
+      labels:
+        app: vocabservice-postgresql
+    spec:
+      containers:
+      - name: postgres
+        image: postgres:latest
+        env:
+        - name: POSTGRES_DB
+          value: vocabdb
+        - name: POSTGRES_USER
+          value: vocabuser
+        - name: POSTGRES_PASSWORD
+          value: vocabpassword
+        ports:
+        - containerPort: 5432
