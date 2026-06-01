@@ -1,0 +1,59 @@
+### Gradle / Java
+/.gradle/
+**/build/
+**/bin/
+**/out/
+**/classes/
+**/generated/
+**/tmp/
+**/libs/
+*.class
+*.jar
+
+### Node / Angular
+/UIService/node_modules/
+/UIService/dist/
+/UIService/.angular/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+### IDEs and Editors
+/.idea/
+*.iml
+/.vscode/
+*.sublime-workspace
+*.sublime-project
+
+### OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### Docker / Kubernetes / Local dev
+*.env
+.env.local
+docker-compose.override.yml
+docker-compose.override.yaml
+**/postgres-data/
+
+### Logs, coverage, test reports
+*.log
+coverage/
+.nyc_output/
+test-results/
+
+### Temporary files
+*.tmp
+*.swp
+*~
+
+### Misc
+/.idea/
+/.classpath
+/.project
+/.settings/
+.github/copilot-instructions.md
+.github/modernize/
+docs/
+DEPLOYMENT-SUMMARY.md
